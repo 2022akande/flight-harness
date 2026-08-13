@@ -1,0 +1,13 @@
+# ⚠ PLACEHOLDER — verify every number against the POH before trusting a run.
+name: Cessna 172S
+gear: fixed                  # step 17 (gear retraction) is N/A; phase machine skips it
+v_speeds_kias:
+  vr: 55
+  vx: 62
+  vy: 74
+green_arcs:
+  rpm:        { min: 2100, max: 2700 }   # applies at takeoff power only
+  oil_temp_f: { min: 100,  max: 245 }
+  oil_press_psi: { min: 50, max: 90 }
+mixture_rule:
+  full_rich_below_density_alt_ft: 3000

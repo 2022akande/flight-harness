@@ -1,0 +1,21 @@
+# Human-authored per run (TDD §5.1). These are the values no sensor provides.
+aircraft: c172s
+airport:
+  icao: KPAO
+  field_elev_ft: 4
+  runway:
+    ident: "31"
+    heading_mag: 313
+    length_ft: 2443
+  altimeter_inhg: 29.92      # from ATIS
+  oat_c: 18
+  wind: { dir_mag: 300, kt: 8 }
+loading:
+  gross_weight_lb: 2200
+  cg_in: 41.5
+  takeoff_trim: 0.0          # normalized, per W&B
+performance:
+  abort_point_ft_remaining: 1200   # from accelerate-stop tables
+  flaps_takeoff: 0
+clearance:
+  type: towered              # towered | ctaf

@@ -1,0 +1,20 @@
+# Preflight (TDD §5.3). Executed by the checklist engine; each item's verify
+# is a named check from assertions.py or a {field: expected} comparison.
+- id: flight_controls
+  kind: self_test            # harness self-test, NOT an airworthiness check (TDD §3.2)
+  do: [sweep_controls_full_range]
+  verify: controls_free_and_correct
+- id: flaps
+  do:
+    - { actuate: flaps, value: "@briefing.performance.flaps_takeoff" }
+  verify: { flap_position: "@briefing.performance.flaps_takeoff" }
+- id: mixture
+  compute: density_altitude
+  do:
+    - { actuate: mixture, value: rich_if_da_below_3000 }
+- id: trim
+  do:
+    - { actuate: elevator_trim, value: "@briefing.loading.takeoff_trim" }
+    - { actuate: rudder_trim, value: 0.2 }   # right rudder trim for takeoff
+- id: engine_instruments
+  verify: engine_instruments_green

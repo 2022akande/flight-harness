@@ -1,0 +1,7 @@
+# After-takeoff checklist (source checklist step 20).
+- id: flaps_up
+  do:
+    - { actuate: flaps, value: 0 }
+  verify: { flap_position: 0 }
+- id: engine_instruments
+  verify: engine_instruments_green
